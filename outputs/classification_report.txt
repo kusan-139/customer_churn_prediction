@@ -1,0 +1,42 @@
+--- Final Logistic Regression ---
+              precision    recall  f1-score   support
+
+           0       0.90      0.72      0.80      1033
+           1       0.50      0.79      0.61       374
+
+    accuracy                           0.74      1407
+   macro avg       0.70      0.75      0.71      1407
+weighted avg       0.80      0.74      0.75      1407
+
+
+--- Coefficients ---
+                                  Feature      Coef
+9             InternetService_Fiber optic  0.667130
+27         PaymentMethod_Electronic check  0.388895
+25                   PaperlessBilling_Yes  0.256122
+7          MultipleLines_No phone service  0.251554
+8                       MultipleLines_Yes  0.250696
+2                          MonthlyCharges  0.236602
+20                        StreamingTV_Yes  0.215344
+22                    StreamingMovies_Yes  0.198522
+0                           SeniorCitizen  0.083194
+28             PaymentMethod_Mailed check  0.058031
+26  PaymentMethod_Credit card (automatic)  0.030063
+3                             gender_Male -0.004298
+16                   DeviceProtection_Yes -0.009095
+4                             Partner_Yes -0.048809
+10                     InternetService_No -0.095103
+11     OnlineSecurity_No internet service -0.095103
+21    StreamingMovies_No internet service -0.095103
+19        StreamingTV_No internet service -0.095103
+17        TechSupport_No internet service -0.095103
+15   DeviceProtection_No internet service -0.095103
+13       OnlineBackup_No internet service -0.095103
+14                       OnlineBackup_Yes -0.166092
+5                          Dependents_Yes -0.239614
+6                        PhoneService_Yes -0.308077
+18                        TechSupport_Yes -0.382221
+12                     OnlineSecurity_Yes -0.418552
+23                      Contract_One year -0.687889
+1                                  tenure -0.778123
+24                      Contract_Two year -1.203949

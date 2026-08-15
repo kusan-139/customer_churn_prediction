@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-theme="glass">
+
+<div class="container">
+    <header>
+        <div>
+            <h1>ChurnPredict AI</h1>
+            <p style="color: var(--text-muted); margin-top: -10px;">Enterprise Customer Retention Engine</p>
+        </div>
+        <div class="theme-selector">
+            <select id="themeDropdown">
+                <option value="glass">iOS Glassmorphism</option>
+                <option value="editorial">Financial Editorial</option>
+                <option value="swiss">Swiss Utilitarian</option>
+                <option value="organic">Organic Minimalism</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" data-target="single">Single Prediction</div>
+        <div class="tab" data-target="bulk">Bulk CSV Upload</div>
+    </div>
+
+    <!-- Single Prediction Section -->
+    <div id="single" class="tab-content active">
+        <div class="dashboard-grid">
+            <div class="card" style="grid-column: span 2;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>Customer Data Input</h3>
+                    <button id="btnLoadRandom" class="btn btn-highlight" style="width: auto;">🎲 Load Random Customer</button>
+                </div>
+                
+                <form id="predictForm" style="margin-top: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        
+                        <!-- Demographics -->
+                        <div class="form-group"><label>Gender</label><select class="form-control" id="gender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+                        <div class="form-group"><label>Senior Citizen</label><select class="form-control" id="SeniorCitizen"><option value="0">No</option><option value="1">Yes</option></select></div>
+                        <div class="form-group"><label>Partner</label><select class="form-control" id="Partner"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                        <div class="form-group"><label>Dependents</label><select class="form-control" id="Dependents"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                        
+                        <!-- Account & Billing -->
+                        <div class="form-group"><label>Tenure (months)</label><input type="number" class="form-control" id="tenure" required value="12"></div>
+                        <div class="form-group"><label>Contract</label><select class="form-control" id="Contract"><option value="Month-to-month">Month-to-month</option><option value="One year">One year</option><option value="Two year">Two year</option></select></div>
+                        <div class="form-group"><label>Paperless Billing</label><select class="form-control" id="PaperlessBilling"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                        <div class="form-group"><label>Payment Method</label><select class="form-control" id="PaymentMethod"><option value="Electronic check">Electronic check</option><option value="Mailed check">Mailed check</option><option value="Bank transfer (automatic)">Bank transfer (automatic)</option><option value="Credit card (automatic)">Credit card (automatic)</option></select></div>
+                        <div class="form-group"><label>Monthly Charges ($)</label><input type="number" step="0.01" class="form-control" id="MonthlyCharges" required value="50.00"></div>
+                        <div class="form-group"><label>Total Charges ($)</label><input type="number" step="0.01" class="form-control" id="TotalCharges" required value="600.00"></div>
+                        
+                        <!-- Services -->
+                        <div class="form-group"><label>Phone Service</label><select class="form-control" id="PhoneService"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                        <div class="form-group"><label>Multiple Lines</label><select class="form-control" id="MultipleLines"><option value="No">No</option><option value="Yes">Yes</option><option value="No phone service">No phone service</option></select></div>
+                        <div class="form-group"><label>Internet Service</label><select class="form-control" id="InternetService"><option value="DSL">DSL</option><option value="Fiber optic">Fiber optic</option><option value="No">No</option></select></div>
+                        <div class="form-group"><label>Online Security</label><select class="form-control" id="OnlineSecurity"><option value="No">No</option><option value="Yes">Yes</option><option value="No internet service">No internet service</option></select></div>
+                        <div class="form-group"><label>Online Backup</label><select class="form-control" id="OnlineBackup"><option value="No">No</option><option value="Yes">Yes</option><option value="No internet service">No internet service</option></select></div>
+                        <div class="form-group"><label>Device Protection</label><select class="form-control" id="DeviceProtection"><option value="No">No</option><option value="Yes">Yes</option><option value="No internet service">No internet service</option></select></div>
+                        <div class="form-group"><label>Tech Support</label><select class="form-control" id="TechSupport"><option value="No">No</option><option value="Yes">Yes</option><option value="No internet service">No internet service</option></select></div>
+                        <div class="form-group"><label>Streaming TV</label><select class="form-control" id="StreamingTV"><option value="No">No</option><option value="Yes">Yes</option><option value="No internet service">No internet service</option></select></div>
+                        <div class="form-group"><label>Streaming Movies</label><select class="form-control" id="StreamingMovies"><option value="No">No</option><option value="Yes">Yes</option><option value="No internet service">No internet service</option></select></div>
+
+                    </div>
+                    
+                    <button type="submit" class="btn" id="btnPredict" style="margin-top: 30px;">Analyze Churn Risk</button>
+                </form>
+            </div>
+            
+            <div class="card result-box" style="grid-column: span 2;">
+                <h3>Prediction Result</h3>
+                <p>Probability of Customer Churn</p>
+                <div id="probDisplay" class="probability prob-low">0.00%</div>
+                <h2 id="predLabel">Status: Unknown</h2>
+                <p id="predMessage" style="color: var(--text-muted);">Submit data to see prediction.</p>
+            </div>
+        </div> <!-- End dashboard-grid -->
+    </div>
+
+    <!-- Bulk Prediction Section -->
+    <div id="bulk" class="tab-content">
+        <div class="card">
+            <h3>Bulk Customer Analysis</h3>
+            <p>Upload a CSV file containing customer data to predict churn probabilities for the entire batch.</p>
+            <form id="bulkForm" style="margin-top: 20px;">
+                <div class="form-group">
+                    <input type="file" id="csvFile" class="form-control" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn" id="btnUpload" style="width: 200px;">Process CSV</button>
+            </form>
+
+            <div id="bulkResults" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px;">
+                    <h3>Analysis Complete</h3>
+                    <button id="btnExport" class="btn btn-secondary" style="width: 150px;">⬇ Export to CSV</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr id="tableHead"></tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 80px; padding: 40px 0; border-top: var(--border-style); gap: 15px;">
+        <div style="font-weight: 700; font-size: 1.3rem; background: linear-gradient(135deg, var(--color-primary), #9d4edd); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Built with precision by Kusan
+        </div>
+        <div>
+            <a href="https://github.com/kusan-139" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--bg-card); border-radius: 30px; border: var(--border-style); box-shadow: var(--box-shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; color: var(--text-main); font-weight: 600;" onmouseover="this.style.transform='translateY(-2px)';" onmouseout="this.style.transform='translateY(0)';">
+                <svg height="22" width="22" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+                </svg>
+                <span>@kusan-139</span>
+            </a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0; font-family: var(--font-mono);">Customer Retention & Predictive Analytics Engine</p>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
